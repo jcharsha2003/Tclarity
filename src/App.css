@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg: #02070d;
+}
+*,
+*:before,
+*:after {
+  padding: 0;
+  margin: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+*:not(i) {
+  font-family: "Roboto Mono", monospace;
+  color: #ffffff;
+}
+body {
+  height: 100vh;
+  background-color: var(--bg);
+}
+.box {
+  position: absolute;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  top: 40%;
+  left: 50%;
+}
+.container {
+  width: 320px;
+}
+.clock {
+  height: 100%;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  padding: 50px 25px;
+  -webkit-box-shadow: 0 25px 23px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 25px 23px rgba(0, 0, 0, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  position: relative;
+}
+
+.shape1 {
+  height: 220px;
+  width: 220px;
+  position: absolute;
+  background: linear-gradient(135deg, #ff5b84, #eb3461);
+  border-radius: 50%;
+  bottom: -40px;
+  right: -10px;
+  z-index: -1;
+  opacity: 0.95;
+}
+.shape2 {
+  height: 220px;
+  width: 220px;
+  position: absolute;
+  background: linear-gradient(135deg, #426cf8, #3ebdf0);
+  border-radius: 50%;
+  top: -40px;
+  left: -20px;
+  z-index: -1;
+  opacity: 0.95;
+}
+
+
+.wrapper {
+  text-align: center;
+}
+#time {
+  font-size: 48px;
+  display: inline-block;
+}
+#day {
+  position: relative;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c5c5c5;
+  text-align: center;
+}
+#midday {
+  display: inline-block;
+  font-size: 30px;
+}
+#date {
+  font-size: 28px; /* reduced size */
+  margin-top: 6px;
+}
+.pill {
+  width: 320px;
+  margin: 18px auto 0;
+  text-align: center;
+  color: #fff;
+}
+.pill .badge {
+  font-size: 1rem;
+  padding: 0.55em 0.7em;
+}
+.small.text-muted { color: #cfd3d6; }
+
+/* Dose display inside the clock */
+.dose-row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 14px;
+}
+.dose-item { text-align: center; }
+.dose-label { font-size: 12px; color: #cfd3d6; margin-bottom: 6px; }
+.dose {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 36px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: #ffffff; /* doses shown in white */
+  background: #00ff99;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 18px rgba(255,255,255,0.06) inset;
+}
+.dose-2 { background: linear-gradient(135deg,#8ab6ff,#5a8bff); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+.dose-3 { background: linear-gradient(135deg,#ffd28a,#ffb35a); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+.dose.active { transform: scale(1.03); }
+
+.decoder-day span, .decoder-dose span {
+  font-family: 'Share Tech Mono', monospace;
+  color: #ffffff;
+  text-shadow: 0 0 6px #ffffff, 0 0 12px rgba(255,255,255,0.12);
+  display: inline-block;
+}
+.decoder-dose span { font-size: 36px; }
+.decoder-day span { font-size: 18px; }
+
+/* keep the modal/backdrop modal styles if present earlier */
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+.modal-center { max-width: 520px; width: 100%; }
+
+:root {
+  --app-max-width: 980px;
+}
+
+.app-root {
+  max-width: var(--app-max-width);
+  margin: 0 auto;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+/* make the badge a bit larger for visibility */
+.badge.fs-6 {
+  font-size: 1rem;
+  padding: 0.55em 0.7em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* Modal backdrop and centering for the custom modal */
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+.modal-center { max-width: 520px; width: 100%; }
